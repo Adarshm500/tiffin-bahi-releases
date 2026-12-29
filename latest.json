@@ -1,0 +1,8 @@
+﻿{
+  "versionCode": 27,
+  "versionName": "1.1.0",
+  "apkUrl": "https://github.com/Adarshm500/tiffin-bahi-releases/releases/download/v1.1.0/Tiffin-Bahi-1.1.0.apk",
+  "sizeBytes": 10387883,
+  "sha256": "39bb4bfd42fe88d4db0bc33a9eba90e5cb1fb1ee9f416434bb93ec2789533fad",
+  "notes": "Built-in in-app updates: check, download with progress bar, verify SHA-256 checksum, and update right inside Tiffin Bahi without losing any data."
+}

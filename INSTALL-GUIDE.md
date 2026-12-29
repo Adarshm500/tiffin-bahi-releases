@@ -1,7 +1,7 @@
-# Tiffin Bahi — Install & Getting Started Guide (`v1.0.0`)
+# Tiffin Bahi — Install & Getting Started Guide (`v1.1.0`)
 
 **App:** Tiffin Bahi (`com.tiffinbahi.app`)  
-**Version:** `1.0.0` (Android 8.0 or newer)  
+**Version:** `1.1.0` (Android 8.0 or newer)  
 **Support & Privacy:** Adarsh Maurya · `adarshmaurya500@gmail.com`
 
 ---
@@ -10,7 +10,7 @@
 
 Because Tiffin Bahi is shared directly right now (not yet on the Google Play Store), Android will ask for permission once before installing:
 
-1. Download **`Tiffin-Bahi-1.0.0.apk`** on your phone.
+1. Download **`Tiffin-Bahi-1.1.0.apk`** on your phone.
 2. Open the downloaded file from **Notifications** or **Files → Downloads**.
 3. If Android shows **"For your security, your phone isn't allowed to install unknown apps"**, tap **Settings → Allow from this source**, then go back.
 4. Tap **Install**. (If Play Protect asks, choose **Install anyway** only for the APK shared directly by Adarsh.)
@@ -58,6 +58,11 @@ Because Tiffin Bahi is shared directly right now (not yet on the Google Play Sto
 
 ---
 
-## 6. Updating later (Naya update kaise lagayein)
+## 6. Updating inside the app (Naya update app ke andar se kaise karein)
 
-When a newer version arrives, download the new APK and install it **on top of the existing app**. Do **not** uninstall first — installing over the old version keeps all your saved data and pending entries intact.
+Starting with **`v1.1.0`**, Tiffin Bahi checks for updates automatically (and anytime from **Settings → Update check karein** or the **Account** screen footer):
+
+1. When a new version is ready, tap **`Download & update`**.
+2. The app downloads the update right inside Tiffin Bahi and verifies its **SHA-256 security checksum** before installing.
+3. The first time only, Android may ask you to allow **"Install unknown apps"** for **Tiffin Bahi** — tap **Settings → Allow**, come back, and the installer opens automatically.
+4. Tap **Update**. **Do not uninstall the app first** — all your customers, payments, boxes, and pending offline entries stay completely safe.
