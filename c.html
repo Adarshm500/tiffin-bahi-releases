@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="referrer" content="no-referrer" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Tiffin Bahi · Customer Calendar</title>
+<style>
+  :root {
+    --canvas: #F6F7F5;
+    --surface: #FFFFFF;
+    --surface-muted: #EFF2EE;
+    --hairline: #DFE4E0;
+    --hairline-strong: #C9D1CB;
+    --ink: #11211B;
+    --ink-secondary: #43534B;
+    --ink-muted: #6E7E75;
+    --brand: #0F6A4A;
+    --brand-ink: #0B5239;
+    --brand-soft: #E6F3EC;
+    --brand-border: #BFE0CE;
+    --amber: #D97706;
+    --amber-ink: #92400E;
+    --amber-soft: #FEF3C7;
+    --sky: #0284C7;
+    --sky-ink: #075985;
+    --sky-soft: #E0F2FE;
+    --danger-ink: #991B1B;
+    --danger-soft: #FEF2F2;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+    background: var(--canvas);
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 14px 14px 36px; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--surface); border: 1px solid var(--hairline);
+    border-radius: 16px; padding: 12px 14px; margin-bottom: 12px;
+  }
+  .brand-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .logo {
+    width: 34px; height: 34px; border-radius: 10px; background: var(--brand);
+    color: #fff; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .brand-title { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand-sub { font-size: 11px; color: var(--ink-muted); }
+  .pill {
+    font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+    background: var(--brand-soft); color: var(--brand-ink); border: 1px solid var(--brand-border);
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--hairline);
+    border-radius: var(--radius); padding: 16px; margin-bottom: 12px;
+  }
+  .hero-name { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 2px 0 4px; }
+  .updated { font-size: 12px; color: var(--ink-muted); }
+  .lang-seg {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+    background: var(--surface-muted); padding: 4px; border-radius: 12px; margin-top: 12px;
+  }
+  .lang-seg button {
+    border: 0; background: transparent; color: var(--ink-secondary);
+    font-size: 12.5px; font-weight: 600; padding: 7px 6px; border-radius: 9px; cursor: pointer;
+  }
+  .lang-seg button.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(17,33,27,0.08); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .stat {
+    background: var(--surface); border: 1px solid var(--hairline); border-radius: 15px;
+    padding: 12px 10px; min-width: 0;
+  }
+  .stat-label { font-size: 11px; color: var(--ink-muted); font-weight: 600; }
+  .stat-val { font-size: 20px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .stat-val.due { color: var(--amber-ink); }
+  .stat-val.ok { color: var(--brand-ink); }
+  .stat-sub { font-size: 11px; color: var(--ink-secondary); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+    background: var(--surface-muted); padding: 4px; border-radius: 13px; margin-bottom: 12px;
+  }
+  .tabs button {
+    border: 0; background: transparent; color: var(--ink-secondary);
+    font-size: 13px; font-weight: 600; padding: 9px 6px; border-radius: 10px; cursor: pointer;
+  }
+  .tabs button.active { background: var(--surface); color: var(--brand-ink); box-shadow: 0 1px 2px rgba(17,33,27,0.08); }
+  .month-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .month-nav h2 { margin: 0; font-size: 15px; font-weight: 700; }
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--hairline);
+    background: var(--surface); color: var(--ink); font-size: 18px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .dow { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: 11px; color: var(--ink-muted); font-weight: 600; margin-bottom: 4px; }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .cell {
+    min-height: 58px; border-radius: 11px; border: 1px solid transparent; background: transparent;
+    padding: 4px 2px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    cursor: pointer; font-variant-numeric: tabular-nums; color: var(--ink-muted);
+  }
+  .cell.has { background: var(--surface); border-color: var(--hairline); color: var(--ink); }
+  .cell.today { border-color: var(--hairline-strong); font-weight: 700; }
+  .cell.sel { background: var(--brand-soft); border-color: var(--brand); color: var(--brand-ink); font-weight: 700; }
+  .cell-num { font-size: 12px; line-height: 1; }
+  .cell-lines { font-size: 9.5px; line-height: 1.25; color: var(--ink-secondary); font-weight: 600; text-align: center; }
+  .cell-bar { margin-top: auto; width: 100%; max-width: 30px; height: 5px; border-radius: 99px; overflow: hidden; display: flex; background: var(--surface-muted); }
+  .bar-d { background: var(--brand); }
+  .bar-p { background: var(--amber); }
+  .bar-s { background: var(--sky); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 11px; color: var(--ink-muted); margin-top: 10px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+  .detail {
+    margin-top: 12px; background: var(--surface-muted); border-radius: 14px; padding: 12px;
+  }
+  .detail-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .detail-date { font-size: 14px; font-weight: 700; }
+  .meal-box {
+    background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px;
+    padding: 10px 12px; margin-bottom: 8px;
+  }
+  .meal-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 7px; }
+  .tag.d { background: var(--brand-soft); color: var(--brand-ink); }
+  .tag.p { background: var(--amber-soft); color: var(--amber-ink); }
+  .tag.s { background: var(--sky-soft); color: var(--sky-ink); }
+  .kind-line { font-size: 11.5px; color: var(--ink-secondary); margin-top: 5px; }
+  .btn {
+    width: 100%; min-height: 44px; border-radius: 12px; border: 0; cursor: pointer;
+    font-size: 13.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+    gap: 8px; text-decoration: none; padding: 10px 14px; margin-top: 8px;
+  }
+  .btn-wa { background: var(--brand); color: #fff; }
+  .btn-sec { background: var(--surface); color: var(--ink); border: 1px solid var(--hairline-strong); }
+  .btn-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 8px; }
+  .btn-row .btn { margin-top: 0; }
+  .list-row {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+    padding: 12px 0; border-bottom: 1px solid var(--hairline); font-size: 13.5px;
+  }
+  .list-row:last-child { border-bottom: 0; }
+  .muted { color: var(--ink-muted); font-size: 12px; }
+  .center-card { text-align: center; padding: 30px 20px; }
+  .pin-input {
+    width: 160px; font-size: 24px; text-align: center; letter-spacing: 0.35em;
+    padding: 10px 12px; border: 1px solid var(--hairline-strong); border-radius: 12px;
+    margin: 12px auto; display: block; font-variant-numeric: tabular-nums;
+  }
+  .err { background: var(--danger-soft); color: var(--danger-ink); border-radius: 10px; padding: 8px 12px; font-size: 12.5px; margin-top: 8px; }
+  .foot { text-align: center; font-size: 11.5px; color: var(--ink-muted); margin-top: 14px; line-height: 1.5; }
+  .hidden { display: none !important; }
+  @media (max-width: 360px) {
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stats .stat:last-child { grid-column: span 2; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand-row">
+      <div class="logo">T</div>
+      <div style="min-width:0">
+        <div class="brand-title" id="providerName">Tiffin Bahi</div>
+        <div class="brand-sub" id="readOnlySub">Read-only customer preview</div>
+      </div>
+    </div>
+    <span class="pill" id="roBadge">Read-only</span>
+  </div>
+
+  <div id="loadingCard" class="card center-card">
+    <div style="font-weight:700;font-size:15px">Loading your tiffin calendar…</div>
+    <div class="muted" style="margin-top:6px">Aapka hisaab check ho raha hai</div>
+  </div>
+
+  <div id="errorCard" class="card center-card hidden">
+    <div style="font-weight:800;font-size:17px" id="errorTitle">Link open nahi hua</div>
+    <div class="muted" style="margin-top:8px" id="errorBody">Yeh link band ho chuka hai ya galat hai. Provider se naya link maangein.</div>
+  </div>
+
+  <div id="gateCard" class="card center-card hidden">
+    <div style="font-weight:800;font-size:18px" id="gateTitle">Phone number confirm karein</div>
+    <div class="muted" style="margin-top:6px" id="gateSub">Apna calendar dekhne ke liye apne registered phone number ke aakhri 4 digit daalein.</div>
+    <input id="pinInput" class="pin-input" type="tel" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" />
+    <button id="pinBtn" class="btn btn-wa" type="button" style="max-width:220px;margin:0 auto">Calendar dekhein</button>
+    <div id="pinErr" class="err hidden"></div>
+  </div>
+
+  <div id="mainApp" class="hidden">
+    <div class="card">
+      <div class="muted" id="welcomeLabel">Customer account</div>
+      <div class="hero-name" id="customerName"></div>
+      <div class="updated" id="updatedLabel"></div>
+      <div class="lang-seg" role="tablist" aria-label="Language">
+        <button type="button" data-lang="hinglish">Hinglish</button>
+        <button type="button" data-lang="en">English</button>
+        <button type="button" data-lang="hi">हिंदी</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label" id="lblMeals">Plan baaki</div>
+        <div class="stat-val ok" id="valMeals">–</div>
+        <div class="stat-sub" id="subMeals"></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label" id="lblDue">Abhi baaki</div>
+        <div class="stat-val" id="valDue">–</div>
+        <div class="stat-sub" id="subDue"></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label" id="lblBoxes">Dabbe bahar</div>
+        <div class="stat-val" id="valBoxes">0</div>
+        <div class="stat-sub" id="subBoxes"></div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" data-tab="calendar" class="active" id="tabCalendar">Calendar</button>
+      <button type="button" data-tab="payments" id="tabPayments">Payments</button>
+      <button type="button" data-tab="boxes" id="tabBoxes">Dabbe</button>
+    </div>
+
+    <div id="panelCalendar" class="card">
+      <div class="month-nav">
+        <button type="button" class="icon-btn" id="prevMonth" aria-label="Previous month">‹</button>
+        <h2 id="monthTitle"></h2>
+        <button type="button" class="icon-btn" id="nextMonth" aria-label="Next month">›</button>
+      </div>
+      <div class="dow"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
+      <div class="grid" id="calGrid"></div>
+      <div class="legend" id="calLegend"></div>
+      <div class="detail" id="dayDetail"></div>
+    </div>
+
+    <div id="panelPayments" class="card hidden">
+      <div style="font-weight:700;font-size:15px;margin-bottom:4px" id="payHeading">Recent payments</div>
+      <div class="muted" id="paySummary" style="margin-bottom:8px"></div>
+      <div id="payList"></div>
+    </div>
+
+    <div id="panelBoxes" class="card hidden">
+      <div style="font-weight:700;font-size:15px;margin-bottom:4px" id="boxHeading">Steel box history</div>
+      <div class="muted" id="boxSummary" style="margin-bottom:8px"></div>
+      <div id="boxList"></div>
+    </div>
+
+    <div class="foot" id="footerNote"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const PROJECT_ID = 'tiffin-bahi-20261228';
+  const MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const T = {
+    hinglish: {
+      roSub: 'Sirf dekhne ke liye', roBadge: 'Read-only', welcome: 'Aapka tiffin hisaab',
+      updated: 'Aakhri update', meals: 'Plan baaki', noPlan: 'No plan',
+      due: 'Abhi baaki', paid: 'mile', upcoming: 'Aage', boxes: 'Dabbe bahar', steel: 'Steel boxes',
+      tabCal: 'Calendar', tabPay: 'Payments', tabBox: 'Dabbe',
+      lunch: 'Lunch', dinner: 'Dinner', delivered: 'diye', pending: 'baaki', scheduled: 'tay', skipped: 'skip',
+      plan: 'Plan', extra: 'Extra', ind: 'Alag order', noMeals: 'Is tareekh koi order ya skip nahi.',
+      report: 'Galti batayein (WhatsApp)', call: 'Call', reportHint: 'Koi badlaav karwana ho to provider ko message ya call karein.',
+      payHead: 'Aakhri payments', noPay: 'Abhi koi payment darj nahi hai.',
+      boxHead: 'Dabbo ka itihaas', noBox: 'Abhi koi steel box entry nahi hai.',
+      boxIssue: 'Dabbe diye', boxReturn: 'Wapas mile', boxCorr: 'Entry sudhari', boxDefer: 'Tareekh badli',
+      foot: 'Yeh sirf dekhne ke liye hai. Koi entry yahan se change nahi hoti — galti ho to provider ko WhatsApp ya call karein.',
+      last4Title: 'Phone number confirm karein', last4Sub: 'Calendar dekhne ke liye apne registered phone ke aakhri 4 digit daalein.',
+      last4Err: 'Galat digits. Dobara check karein.', openBtn: 'Calendar dekhein',
+      waTpl: (name, dateStr) => `Namaste, ${name} ke tiffin calendar mein ${dateStr} ko correction chahiye — please check karke app mein update kar dein.`,
+      legD: 'Diya', legP: 'Baaki / tay', legS: 'Skip', out: 'bahar',
+    },
+    en: {
+      roSub: 'Read-only customer preview', roBadge: 'Read-only', welcome: 'Your tiffin account',
+      updated: 'Last updated', meals: 'Meals left', noPlan: 'No plan',
+      due: 'Amount due', paid: 'paid', upcoming: 'Upcoming', boxes: 'Boxes out', steel: 'Steel boxes',
+      tabCal: 'Calendar', tabPay: 'Payments', tabBox: 'Boxes',
+      lunch: 'Lunch', dinner: 'Dinner', delivered: 'delivered', pending: 'pending', scheduled: 'scheduled', skipped: 'skipped',
+      plan: 'Plan', extra: 'Extra', ind: 'Individual', noMeals: 'No orders or skips on this date.',
+      report: 'Report a mistake (WhatsApp)', call: 'Call', reportHint: 'Message or call your provider if anything needs correction.',
+      payHead: 'Recent payments', noPay: 'No payments recorded yet.',
+      boxHead: 'Steel box history', noBox: 'No box records yet.',
+      boxIssue: 'Boxes given', boxReturn: 'Boxes returned', boxCorr: 'Entry corrected', boxDefer: 'Pickup rescheduled',
+      foot: 'Read-only view. You cannot edit entries here — message or call your provider for any correction.',
+      last4Title: 'Confirm phone digits', last4Sub: 'Enter the last 4 digits of your registered phone number to view your calendar.',
+      last4Err: 'Incorrect digits. Please try again.', openBtn: 'View calendar',
+      waTpl: (name, dateStr) => `Hello, please check ${name}'s tiffin calendar for ${dateStr} — I noticed a mistake and would like it updated in the app.`,
+      legD: 'Delivered', legP: 'Pending / scheduled', legS: 'Skipped', out: 'out',
+    },
+    hi: {
+      roSub: 'केवल देखने के लिए', roBadge: 'केवल पढ़ें', welcome: 'आपका टिफिन हिसाब',
+      updated: 'आख़िरी अपडेट', meals: 'प्लान बाकी', noPlan: 'कोई प्लान नहीं',
+      due: 'अभी बाकी', paid: 'मिले', upcoming: 'आगे', boxes: 'डब्बे बाहर', steel: 'स्टील डब्बे',
+      tabCal: 'कैलेंडर', tabPay: 'पेमेंट', tabBox: 'डब्बे',
+      lunch: 'दोपहर', dinner: 'रात', delivered: 'दिए', pending: 'बाकी', scheduled: 'तय', skipped: 'स्किप',
+      plan: 'प्लान', extra: 'एक्स्ट्रा', ind: 'अलग ऑर्डर', noMeals: 'इस तारीख कोई ऑर्डर या स्किप नहीं।',
+      report: 'गलती बताएं (WhatsApp)', call: 'कॉल', reportHint: 'कोई सुधार करवाना हो तो प्रोवाइडर को संदेश या कॉल करें।',
+      payHead: 'हालिया पेमेंट', noPay: 'अभी कोई पेमेंट दर्ज नहीं है।',
+      boxHead: 'डब्बों का इतिहास', noBox: 'अभी कोई डब्बा रिकॉर्ड नहीं है।',
+      boxIssue: 'डब्बे दिए', boxReturn: 'वापस मिले', boxCorr: 'एंट्री सुधारी', boxDefer: 'तारीख बदली',
+      foot: 'यह केवल देखने के लिए है। यहाँ से कोई एंट्री नहीं बदलती — सुधार के लिए प्रोवाइडर को WhatsApp या कॉल करें।',
+      last4Title: 'फ़ोन नंबर की पुष्टि करें', last4Sub: 'कैलेंडर देखने के लिए अपने फ़ोन नंबर के आख़िरी 4 अंक दर्ज करें।',
+      last4Err: 'गलत अंक। कृपया दोबारा जाँचें।', openBtn: 'कैलेंडर देखें',
+      waTpl: (name, dateStr) => `नमस्ते, ${name} के टिफिन कैलेंडर में ${dateStr} की एंट्री जाँचकर ऐप में अपडेट कर दें।`,
+      legD: 'दिया', legP: 'बाकी / तय', legS: 'स्किप', out: 'बाहर',
+    }
+  };
+
+  let token = '';
+  let data = null;
+  let updatedAt = null;
+  let lang = 'hinglish';
+  let activeTab = 'calendar';
+  let calYear = 2026;
+  let calMonth = 0;
+  let selectedDate = '';
+  let todayStr = '';
+
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  const money = paise => {
+    const n = Number(paise || 0) / 100;
+    return '₹' + (Number.isInteger(n) ? n.toLocaleString('en-IN') : n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+  };
+  const fmtDate = d => {
+    if (!d || d.length < 10) return d || '–';
+    const [y, m, day] = d.split('-').map(Number);
+    return `${day} ${MONTHS_SHORT[m - 1]} ${y}`;
+  };
+  const fmtTs = iso => {
+    if (!iso) return '';
+    const dt = new Date(iso);
+    if (isNaN(dt.getTime())) return '';
+    return dt.toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  };
+  async function sha256Hex(str) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  function showError(title, body) {
+    $('loadingCard').classList.add('hidden');
+    $('gateCard').classList.add('hidden');
+    $('mainApp').classList.add('hidden');
+    $('errorTitle').textContent = title;
+    $('errorBody').textContent = body;
+    $('errorCard').classList.remove('hidden');
+  }
+
+  function render() {
+    const tr = T[lang] || T.hinglish;
+    $('providerName').textContent = data.providerName || 'Tiffin Bahi';
+    $('readOnlySub').textContent = tr.roSub;
+    $('roBadge').textContent = tr.roBadge;
+    $('welcomeLabel').textContent = tr.welcome;
+    $('customerName').textContent = data.customerName || '';
+    $('updatedLabel').textContent = updatedAt ? `${tr.updated}: ${fmtTs(updatedAt)}` : `${tr.updated}: ${fmtDate(data.generatedDate)}`;
+    document.querySelectorAll('.lang-seg button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+
+    // Summary stats
+    $('lblMeals').textContent = tr.meals;
+    if (data.plan) {
+      $('valMeals').textContent = String((data.plan.lunchLeft || 0) + (data.plan.dinnerLeft || 0));
+      $('subMeals').textContent = `${data.plan.lunchLeft || 0}L · ${data.plan.dinnerLeft || 0}D`;
+    } else {
+      $('valMeals').textContent = '–';
+      $('subMeals').textContent = tr.noPlan;
+    }
+    const due = data.totals?.duePaise || 0;
+    $('lblDue').textContent = tr.due;
+    $('valDue').textContent = money(due);
+    $('valDue').className = 'stat-val ' + (due > 0 ? 'due' : 'ok');
+    $('subDue').textContent = `${money(data.totals?.paidPaise || 0)} ${tr.paid}` + ((data.totals?.upcomingPaise || 0) > 0 ? ` · ${tr.upcoming}: ${money(data.totals.upcomingPaise)}` : '');
+    $('lblBoxes').textContent = tr.boxes;
+    $('valBoxes').textContent = String(data.totals?.boxesOut || 0);
+    $('subBoxes').textContent = tr.steel;
+
+    $('tabCalendar').textContent = tr.tabCal;
+    $('tabPayments').textContent = tr.tabPay;
+    $('tabBoxes').textContent = tr.tabBox;
+    $('panelCalendar').classList.toggle('hidden', activeTab !== 'calendar');
+    $('panelPayments').classList.toggle('hidden', activeTab !== 'payments');
+    $('panelBoxes').classList.toggle('hidden', activeTab !== 'boxes');
+    document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === activeTab));
+
+    renderCalendar(tr);
+    renderPayments(tr);
+    renderBoxes(tr);
+    $('footerNote').textContent = tr.foot;
+  }
+
+  function renderCalendar(tr) {
+    $('monthTitle').textContent = `${MONTHS_EN[calMonth]} ${calYear}`;
+    const first = new Date(calYear, calMonth, 1);
+    const startDow = first.getDay();
+    const totalDays = new Date(calYear, calMonth + 1, 0).getDate();
+    const grid = $('calGrid');
+    grid.innerHTML = '';
+    for (let i = 0; i < startDow; i++) grid.appendChild(el('div'));
+    for (let day = 1; day <= totalDays; day++) {
+      const ds = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      const info = data.days?.[ds];
+      const cell = el('button', 'cell');
+      cell.type = 'button';
+      if (info) cell.classList.add('has');
+      if (ds === todayStr) cell.classList.add('today');
+      if (ds === selectedDate) cell.classList.add('sel');
+      cell.appendChild(el('span', 'cell-num', String(day)));
+      if (info) {
+        const lines = el('div', 'cell-lines');
+        let td = 0, tp = 0, ts = 0;
+        const parts = [];
+        for (const [k, icon] of [['l', '☀'], ['d', '☾']]) {
+          const m = info[k];
+          if (!m) continue;
+          td += m.d || 0; tp += m.p || 0; ts += m.s || 0;
+          const cnt = (m.d || 0) + (m.p || 0);
+          parts.push(`${icon}${cnt || '–'}${m.s > 0 ? '↷' : ''}`);
+        }
+        lines.textContent = parts.join('\n');
+        lines.style.whiteSpace = 'pre';
+        cell.appendChild(lines);
+        const bar = el('div', 'cell-bar');
+        if (td > 0) { const s = el('span', 'bar-d'); s.style.flexGrow = String(td); bar.appendChild(s); }
+        if (tp > 0) { const s = el('span', 'bar-p'); s.style.flexGrow = String(tp); bar.appendChild(s); }
+        if (ts > 0) { const s = el('span', 'bar-s'); s.style.flexGrow = String(ts); bar.appendChild(s); }
+        cell.appendChild(bar);
+      }
+      cell.addEventListener('click', () => { selectedDate = ds; renderCalendar(tr); });
+      grid.appendChild(cell);
+    }
+
+    const leg = $('calLegend');
+    leg.innerHTML = '';
+    for (const [bg, lbl] of [['var(--brand)', tr.legD], ['var(--amber)', tr.legP], ['var(--sky)', tr.legS]]) {
+      const sp = el('span');
+      const d = el('span', 'dot'); d.style.background = bg;
+      sp.appendChild(d); sp.appendChild(document.createTextNode(lbl));
+      leg.appendChild(sp);
+    }
+
+    const detail = $('dayDetail');
+    detail.innerHTML = '';
+    const head = el('div', 'detail-head');
+    head.appendChild(el('span', 'detail-date', fmtDate(selectedDate)));
+    if (selectedDate > todayStr) head.appendChild(el('span', 'muted', tr.upcoming));
+    detail.appendChild(head);
+
+    const info = data.days?.[selectedDate];
+    if (!info) {
+      detail.appendChild(el('div', 'muted', tr.noMeals));
+    } else {
+      for (const [k, icon, name] of [['l', '☀ ', tr.lunch], ['d', '☾ ', tr.dinner]]) {
+        const m = info[k];
+        if (!m) continue;
+        const box = el('div', 'meal-box');
+        const top = el('div', 'meal-top');
+        top.appendChild(el('span', '', icon + name));
+        const ord = (m.d || 0) + (m.p || 0);
+        top.appendChild(el('span', 'muted', `${ord} order${ord === 1 ? '' : 's'}`));
+        box.appendChild(top);
+        const tags = el('div', 'tags');
+        if (m.d > 0) tags.appendChild(el('span', 'tag d', `✓ ${m.d} ${tr.delivered}`));
+        if (m.p > 0) tags.appendChild(el('span', 'tag p', `○ ${m.p} ${selectedDate > todayStr ? tr.scheduled : tr.pending}`));
+        if (m.s > 0) tags.appendChild(el('span', 'tag s', `↷ ${m.s} ${tr.skipped}`));
+        box.appendChild(tags);
+        const kinds = [];
+        if (m.r > 0) kinds.push(`${tr.plan}: ${m.r}`);
+        if (m.x > 0) kinds.push(`${tr.extra}: ${m.x}`);
+        if (m.i > 0) kinds.push(`${tr.ind}: ${m.i}`);
+        if (kinds.length) box.appendChild(el('div', 'kind-line', kinds.join(' · ')));
+        detail.appendChild(box);
+      }
+    }
+
+    const phone = (data.providerPhone || '').replace(/[^0-9]/g, '');
+    if (phone.length >= 8) {
+      const msg = tr.waTpl(data.customerName || 'customer', fmtDate(selectedDate));
+      const row = el('div', 'btn-row');
+      const wa = el('a', 'btn btn-wa', tr.report);
+      wa.href = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+      wa.target = '_blank';
+      wa.rel = 'noopener noreferrer';
+      row.appendChild(wa);
+      const call = el('a', 'btn btn-sec', tr.call);
+      call.href = `tel:+${phone}`;
+      row.appendChild(call);
+      detail.appendChild(row);
+    } else {
+      detail.appendChild(el('div', 'muted', tr.reportHint));
+    }
+  }
+
+  function renderPayments(tr) {
+    $('payHeading').textContent = tr.payHead;
+    $('paySummary').textContent = `${money(data.totals?.paidPaise || 0)} ${tr.paid} · ${tr.due}: ${money(data.totals?.duePaise || 0)}`;
+    const list = $('payList');
+    list.innerHTML = '';
+    const rows = data.payments || [];
+    if (!rows.length) { list.appendChild(el('div', 'muted', tr.noPay)); return; }
+    for (const p of rows) {
+      const r = el('div', 'list-row');
+      const left = el('div');
+      left.appendChild(el('div', '', p.label || 'Payment'));
+      left.appendChild(el('div', 'muted', fmtDate(p.date)));
+      r.appendChild(left);
+      r.appendChild(el('div', '', money(p.amountPaise)));
+      r.lastChild.style.fontWeight = '700';
+      r.lastChild.style.color = 'var(--brand-ink)';
+      list.appendChild(r);
+    }
+  }
+
+  function renderBoxes(tr) {
+    $('boxHeading').textContent = tr.boxHead;
+    $('boxSummary').textContent = `${data.totals?.boxesOut || 0} ${tr.out}`;
+    const list = $('boxList');
+    list.innerHTML = '';
+    const rows = data.boxes || [];
+    if (!rows.length) { list.appendChild(el('div', 'muted', tr.noBox)); return; }
+    for (const b of rows) {
+      const r = el('div', 'list-row');
+      const left = el('div');
+      const title = b.type === 'issue' ? `${tr.boxIssue} (+${b.qty})`
+        : b.type === 'return' ? `${tr.boxReturn} (−${b.qty})`
+        : b.type === 'correction' ? `${tr.boxCorr} (−${b.qty})`
+        : tr.boxDefer;
+      left.appendChild(el('div', '', title));
+      left.appendChild(el('div', 'muted', fmtDate(b.date) + (b.next ? ` · Next: ${fmtDate(b.next)}` : '')));
+      r.appendChild(left);
+      r.appendChild(el('div', 'muted', `${b.remaining} ${tr.out}`));
+      list.appendChild(r);
+    }
+  }
+
+  function openMain() {
+    $('loadingCard').classList.add('hidden');
+    $('gateCard').classList.add('hidden');
+    $('mainApp').classList.remove('hidden');
+    render();
+  }
+
+  async function init() {
+    token = (window.location.hash || '').replace(/^#/, '').trim();
+    if (!/^[a-f0-9]{64}$/.test(token)) {
+      showError('Invalid calendar link', 'Yeh link poora nahi hai. Provider se sahi WhatsApp link maangein.');
+      return;
+    }
+    try {
+      const url = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/sharedCalendars/${token}`;
+      const res = await fetch(url, { cache: 'no-store' });
+      if (res.status === 404) {
+        showError('Link band ho chuka hai', 'Yeh calendar link provider ne band ya reset kar diya hai. Naya link maangein.');
+        return;
+      }
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const doc = await res.json();
+      const rawJson = doc.fields?.payloadJson?.stringValue;
+      updatedAt = doc.fields?.updatedAt?.timestampValue || doc.updateTime || null;
+      if (!rawJson) throw new Error('Missing data');
+      data = JSON.parse(rawJson);
+      lang = T[data.lang] ? data.lang : 'hinglish';
+      todayStr = data.generatedDate || new Date().toISOString().slice(0, 10);
+      const [y, m] = todayStr.split('-').map(Number);
+      calYear = y; calMonth = m - 1; selectedDate = todayStr;
+
+      document.querySelectorAll('.lang-seg button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; render(); }));
+      document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { activeTab = b.dataset.tab; render(); }));
+      $('prevMonth').addEventListener('click', () => { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(T[lang]); });
+      $('nextMonth').addEventListener('click', () => { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(T[lang]); });
+
+      if (data.requireLast4 && /^[a-f0-9]{64}$/.test(data.phoneLast4Hash || '')) {
+        const tr = T[lang];
+        $('loadingCard').classList.add('hidden');
+        $('gateTitle').textContent = tr.last4Title;
+        $('gateSub').textContent = tr.last4Sub;
+        $('pinBtn').textContent = tr.openBtn;
+        $('gateCard').classList.remove('hidden');
+        const submit = async () => {
+          const val = $('pinInput').value.replace(/[^0-9]/g, '');
+          if (val.length !== 4) { $('pinErr').textContent = tr.last4Err; $('pinErr').classList.remove('hidden'); return; }
+          const h = await sha256Hex(`${token}:${val}`);
+          if (h === data.phoneLast4Hash) openMain();
+          else { $('pinErr').textContent = tr.last4Err; $('pinErr').classList.remove('hidden'); }
+        };
+        $('pinBtn').addEventListener('click', submit);
+        $('pinInput').addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+      } else {
+        openMain();
+      }
+    } catch (e) {
+      showError('Calendar load nahi hua', 'Internet connection check karke page refresh karein.');
+    }
+  }
+  init();
+})();
+</script>
+</body>
+</html>

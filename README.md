@@ -1,24 +1,22 @@
-﻿# Tiffin Bahi — Android Downloads
+# Tiffin Bahi — Android Downloads
 
-**Latest version:** `v1.1.0` (Android 8.0 or newer)  
-**Direct APK download:** [Tiffin-Bahi-1.1.0.apk](https://github.com/Adarshm500/tiffin-bahi-releases/releases/latest/download/Tiffin-Bahi-1.1.0.apk)  
+**Latest version:** `v1.2.0` (Android 8.0 or newer)  
+**Direct APK download:** [Tiffin-Bahi-1.2.0.apk](https://github.com/Adarshm500/tiffin-bahi-releases/releases/latest/download/Tiffin-Bahi-1.2.0.apk)  
 **All releases & checksums:** [Releases](https://github.com/Adarshm500/tiffin-bahi-releases/releases/latest)
 
-## Quick start
-1. Download **`Tiffin-Bahi-1.1.0.apk`** on your Android phone.
-2. Open it and allow **Install unknown apps** once if Android asks.
-3. Sign in with **your own Google account** (each account has its own private ledger).
-4. Tap **Hindi voice tutorial dekhein** to practice safely first — tutorial taps do not touch your real ledger.
-5. **Future updates happen inside the app!** Open **Settings → Update check karein** (or the Account screen footer) — updates download inside Tiffin Bahi, verify their SHA-256 checksum, and install right over the existing app with zero data loss.
+## What's new in `v1.2.0`
+- **Live Read-Only Customer Calendar:** Share a private link from any customer's **Calendar** tab so they can verify meals, skips, payments, and steel boxes right in their browser (no app install, no login, zero edit access).
+- **Report a Mistake (WhatsApp & Call):** Customers can tap any date and send a pre-filled WhatsApp message asking the provider to correct an entry.
+- **In-app updates:** Users on `v1.1.0+` can download and install `v1.2.0` right inside Tiffin Bahi (**Settings → Update check karein**).
 
 ## Guides & Policies
 - [Install & Getting Started Guide](INSTALL-GUIDE.md)
 - [Privacy Policy](PRIVACY-POLICY.md)
 - [Account & Data Deletion](ACCOUNT-DELETION-PAGE.md)
 
-## SHA-256 checksum (`v1.1.0`)
+## SHA-256 checksum (`v1.2.0`)
 ```text
-39BB4BFD42FE88D4DB0BC33A9EBA90E5CB1FB1EE9F416434BB93EC2789533FAD  Tiffin-Bahi-1.1.0.apk
+376A72DFBBADD0B9245FBD2E26339640DD630A559F95A949195753E7DA00937B  Tiffin-Bahi-1.2.0.apk
 ```
 
 **Support:** Adarsh Maurya · `adarshmaurya500@gmail.com`
