@@ -1,8 +1,8 @@
 {
-  "versionCode": 28,
-  "versionName": "1.2.0",
-  "apkUrl": "https://github.com/Adarshm500/tiffin-bahi-releases/releases/download/v1.2.0/Tiffin-Bahi-1.2.0.apk",
+  "versionCode": 29,
+  "versionName": "1.3.0",
+  "apkUrl": "https://github.com/Adarshm500/tiffin-bahi-releases/releases/download/v1.3.0/Tiffin-Bahi-1.3.0.apk",
   "sizeBytes": 10391979,
-  "sha256": "376a72dfbbadd0b9245fbd2e26339640dd630a559f95a949195753e7da00937b",
-  "notes": "Live read-only customer calendar preview! Share a private link from any customer's Calendar tab so they can view meals, balance, steel boxes, and report mistakes via WhatsApp — zero app install needed."
+  "sha256": "4a2fa1db73c9141ad247fa19cfab0247f64534993c43d5ab39495f3e2fc632ad",
+  "notes": "Clearer skip calendar highlighting and exact meal-to-meal skip range (choose start Lunch/Dinner and end Lunch/Dinner, with live resume preview)."
 }
